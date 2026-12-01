@@ -1,6 +1,6 @@
 {
     "name": "@geosynk/vertigis-workflow-sdk",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Enterprise SDK for extending VertiGIS Studio Workflow",
     "publishConfig": {
         "access": "public"
@@ -35,7 +35,7 @@
     "scripts": {
         "create": "cross-env SDK_LOCAL_DEV=true node bin/vertigis-workflow-sdk.js create",
         "test": "node ./test/index.js",
-        "prettier": "prettier --write \"**/*.json\" \"**/*.js\" \"**/*.md\"" 
+        "prettier": "prettier --write \"**/*.json\" \"**/*.js\" \"**/*.md\""
     },
     "dependencies": {
         "@vertigis/sdk-library": "~2.1.6",
