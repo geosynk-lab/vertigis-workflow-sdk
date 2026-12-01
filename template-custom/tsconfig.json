@@ -9,7 +9,7 @@
         "forceConsistentCasingInFileNames": true,
         "isolatedModules": true,
         "jsx": "react",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "noImplicitAny": false,
         "resolveJsonModule": true,
         "sourceMap": true,
