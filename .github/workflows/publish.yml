@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      # npm trusted publishing (OIDC): npm accepts this job's GitHub token instead of an NPM_TOKEN.
+      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,6 +27,10 @@ jobs:
         with:
           node-version: 22.x
           registry-url: 'https://registry.npmjs.org'
+
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - name: Update npm
+        run: npm install -g npm@11
 
       - name: Install dependencies
         run: npm install
@@ -41,8 +47,6 @@ jobs:
       - name: Publish to Public NPM Registry
         run: |
           npm publish --access public --tag ${{ github.event.inputs.tag || 'latest' }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   publish-github-packages:
     name: Publish to GitHub Packages
